@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="140" viewBox="0 0 560 140">
+  <rect x="0" y="0" width="560" height="140" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <g font-family="-apple-system, Helvetica, sans-serif" font-size="16" text-anchor="middle">
+    <rect x="30" y="45" width="120" height="50" rx="8" fill="#ddf4ff" stroke="#0969da"/>
+    <text x="90" y="76" fill="#0a3069">Client</text>
+    <rect x="220" y="45" width="120" height="50" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="280" y="76" fill="#116329">Cache</text>
+    <rect x="410" y="45" width="120" height="50" rx="8" fill="#fff8c5" stroke="#9a6700"/>
+    <text x="470" y="76" fill="#4d2d00">SyncStore</text>
+  </g>
+  <g stroke="#59636e" stroke-width="2" fill="none">
+    <path d="M150 70 H212"/>
+    <path d="M204 63 L212 70 L204 77"/>
+    <path d="M340 70 H402"/>
+    <path d="M394 63 L402 70 L394 77"/>
+  </g>
+</svg>
