@@ -32,11 +32,27 @@ echo "==> swift build -c release --product MDReader"
 swift build -c release --product MDReader
 BIN_DIR="$(swift build -c release --product MDReader --show-bin-path)"
 
+echo "==> building app icon"
+ICON_TMP="$(mktemp -d "${TMPDIR:-/tmp}/mdreader-icon.XXXXXX")"
+trap 'rm -rf "$ICON_TMP"' EXIT
+ICON_SET="$ICON_TMP/AppIcon.iconset"
+ICON_SOURCE="$ROOT/Resources/AppIcon-OpenBook.png"
+mkdir "$ICON_SET"
+for size in 16 32 128 256 512; do
+    sips -z "$size" "$size" "$ICON_SOURCE" \
+        --out "$ICON_SET/icon_${size}x${size}.png" >/dev/null
+    retina_size=$((size * 2))
+    sips -z "$retina_size" "$retina_size" "$ICON_SOURCE" \
+        --out "$ICON_SET/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$ICON_SET" -o "$ICON_TMP/AppIcon.icns"
+
 echo "==> assembling $APP"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/MDReader" "$APP/Contents/MacOS/MDReader"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
+cp "$ICON_TMP/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
 echo "==> ad-hoc signing"

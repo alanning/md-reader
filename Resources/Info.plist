@@ -12,6 +12,8 @@
 	<string>local.mdreader.app</string>
 	<key>CFBundleExecutable</key>
 	<string>MDReader</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon.icns</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleInfoDictionaryVersion</key>
